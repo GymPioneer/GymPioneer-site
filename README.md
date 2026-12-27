@@ -48,3 +48,7 @@ Keep the initial load small, use accessible semantic HTML and responsive CSS, an
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the branch, commit, and review workflow. Follow the [code of conduct](CODE_OF_CONDUCT.md) and use the [security reporting instructions](SECURITY.md) for vulnerabilities.
+
+## License
+
+GymPioneer is licensed under the [MIT License](LICENSE).
