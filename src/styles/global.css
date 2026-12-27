@@ -1,0 +1,86 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-canvas: #fafaf9;
+  --color-ink: #191918;
+  --color-muted: #595957;
+  --color-divider: #dededb;
+  --font-sans: system-ui, sans-serif;
+}
+
+:root {
+  --text-display: clamp(2.5rem, 10vw, 8rem);
+  --leading-display: 1;
+  --tracking-display: -0.075em;
+  --space-gutter: clamp(1.25rem, 5vw, 4rem);
+  --space-section: clamp(3rem, 10vw, 8rem);
+  --radius-focus: 0.125rem;
+  --border-focus: 2px solid var(--color-ink);
+  --shadow-focus: 0 0 0 4px var(--color-canvas);
+  --width-page: 80rem;
+  --transition-link: 120ms ease-out;
+}
+
+@layer base {
+  body {
+    @apply bg-canvas font-sans text-ink;
+  }
+
+  :focus-visible {
+    border-radius: var(--radius-focus);
+    outline: var(--border-focus);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .page-container {
+    width: 100%;
+    max-width: var(--width-page);
+    margin-inline: auto;
+    padding-inline: var(--space-gutter);
+  }
+
+  .home-title {
+    padding-block: var(--space-section);
+    font-size: var(--text-display);
+    line-height: var(--leading-display);
+    letter-spacing: var(--tracking-display);
+    overflow-wrap: anywhere;
+  }
+
+  .site-link {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    text-decoration-line: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 0.25em;
+  }
+
+  .site-link:is(:hover, :focus-visible) {
+    text-decoration-color: currentColor;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .site-link {
+      transition: text-decoration-color var(--transition-link);
+    }
+  }
+
+  .skip-link {
+    position: absolute;
+    z-index: 1;
+    inset-block-start: 0.75rem;
+    inset-inline-start: var(--space-gutter);
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius-focus);
+    background: var(--color-ink);
+    color: var(--color-canvas);
+    box-shadow: var(--shadow-focus);
+  }
+
+  .skip-link:not(:focus) {
+    clip-path: inset(50%);
+  }
+}
