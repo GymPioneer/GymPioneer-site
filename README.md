@@ -1,50 +1,21 @@
-# GymPioneer
+# GymPioneer · web
 
-GymPioneer is in its foundation phase. This repository contains a responsive website shell and the tooling for developing and validating it.
+Responsive GymPioneer website starter. The blank shell contains the GymPioneer wordmark and a source link.
 
-## Local setup
+## Tech stack
 
-Use Node.js 24 LTS and npm 11. If you use nvm, run `nvm use` from the repository root to select the Node version.
+React, strict TypeScript, Vite, Tailwind CSS, Vitest. ESLint, Prettier and GitHub Actions cover quality checks.
 
-```sh
-git clone https://github.com/GymPioneer/GymPioneer-site.git
-cd GymPioneer-site
-npm install
-npm run dev
-```
+## Run locally
 
-Open [http://localhost:5173](http://localhost:5173). For a clean install using the committed lockfile, run `npm ci`.
+Use Node 24.15 or newer in the 24.x line and npm 11. Fork or clone this repository, open its root in a terminal and run `npm ci`.
 
-## Commands
+Run `npm run dev` and open the local URL printed by Vite. Use `npm run build` for a static production site in `dist/` and `npm run preview` to serve it locally.
 
-| Command                | Purpose                                                                  |
-| ---------------------- | ------------------------------------------------------------------------ |
-| `npm install`          | Install dependencies. Run `npm ci` to reproduce the lockfile exactly.    |
-| `npm run dev`          | Start Vite's development server.                                         |
-| `npm run build`        | Build the static website into `dist/`.                                   |
-| `npm run preview`      | Serve the production build locally.                                      |
-| `npm run lint`         | Check code with ESLint.                                                  |
-| `npm run lint:fix`     | Apply available ESLint fixes.                                            |
-| `npm run format`       | Format files with Prettier.                                              |
-| `npm run format:check` | Verify formatting.                                                       |
-| `npm run typecheck`    | Check strict TypeScript compilation without emitting files.              |
-| `npm run test`         | Run the Vitest suite once.                                               |
-| `npm run check`        | Run formatting, linting, type checking, tests, and the production build. |
+## Verify changes
 
-## Stack and architecture
+Run `npm run check` for formatting, lint, types, tests and the production build. Check keyboard navigation and resize the browser.
 
-The site uses React, strict TypeScript, Vite, and Tailwind CSS. ESLint, Prettier, Vitest, and GitHub Actions validate changes.
+## Contributing and license
 
-- `src/main.tsx` mounts the app.
-- `src/app/` composes the app shell and homepage.
-- `src/components/layout/` contains the shared header, main layout, and footer.
-- `src/pages/` contains page-level components.
-- `src/styles/` contains global styles and design tokens.
-- `tests/` contains the shell smoke test.
-- `.github/` contains the CI workflow and contribution templates.
-
-Keep the initial load small, use accessible semantic HTML and responsive CSS, and add dependencies and feature folders only when a change needs them. The shell uses system fonts and serves its assets locally.
-
-## Contributing
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the branch, commit, and review workflow. Follow the [code of conduct](CODE_OF_CONDUCT.md) and use the [security reporting instructions](SECURITY.md) for vulnerabilities.
+Read [AGENTS.md](AGENTS.md) for prompt-driven development, [CONTRIBUTING.md](CONTRIBUTING.md) for pull requests, [the code of conduct](CODE_OF_CONDUCT.md) and [SECURITY.md](SECURITY.md). Original project code uses [AGPL-3.0-only](LICENSE). Retain third-party licenses and attribution when redistributing dependencies.
